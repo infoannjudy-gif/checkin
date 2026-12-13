@@ -217,6 +217,12 @@ body.print-slip .slip{position:absolute;left:0;top:0;width:100%;border:0!importa
     </label>
     <p class="note" id="lvOffNote" hidden data-i="leave.offsiteNote"></p>
     <p class="note" id="lvVacNote" hidden></p>
+    <fieldset id="lvCoverWrap" hidden style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">
+      <legend data-i="cover.q" style="padding:0;margin-bottom:4px"></legend>
+      <label class="chk"><input type="radio" name="lvCover" value="sub"><span data-i="cover.sub"></span></label>
+      <label class="chk"><input type="radio" name="lvCover" value="none"><span data-i="cover.none"></span></label>
+      <label class="chk"><input type="radio" name="lvCover" value="swap"><span data-i="cover.swap"></span></label>
+    </fieldset>
     <label for="lvPlace" id="lvPlaceWrap" hidden><span data-i="leave.place"></span><input type="text" id="lvPlace" maxlength="200"></label>
     <label for="lvFrom"><span data-i="leave.from"></span><input type="date" id="lvFrom" required></label>
     <label for="lvTo" id="lvToWrap"><span data-i="leave.to"></span><input type="date" id="lvTo" required></label>
@@ -427,7 +433,7 @@ const D = {
     'err.generic': 'เกิดข้อผิดพลาด', 'lang.btn': 'EN',
     'pay.btn': 'สลิปเงินเดือนของฉัน', 'pay.title': 'สลิปเงินเดือน', 'pay.none': 'ยังไม่มีสลิปเงินเดือน', 'pay.net': 'เงินเดือนสุทธิ', 'pay.paid': 'วันที่รับเงิน {0}', 'pay.list': 'เลือกเดือนที่ต้องการดู', 'pay.back': 'กลับรายการสลิป', 'pay.print': 'พิมพ์ / บันทึกเป็น PDF', 'pay.save': 'บันทึกเป็นรูปภาพ', 'pay.saving': 'กำลังสร้างรูป…', 'pay.imgFail': 'สร้างรูปไม่สำเร็จ ลองใช้ปุ่มพิมพ์ / บันทึกเป็น PDF แทน', 'pay.imgHint': 'กดค้างที่รูป แล้วเลือก "บันทึกรูปภาพ" หรือกดปุ่มดาวน์โหลด', 'pay.download': 'ดาวน์โหลดรูป', 'pay.downloadPdf': 'เปิดไฟล์ PDF', 'pay.conf': 'เอกสารนี้เป็นความลับเฉพาะบุคคล',
     'home.leave': 'ยื่นใบลา', 'leave.title': 'ยื่นใบลา', 'leave.back': 'กลับหน้าหลัก', 'leave.kind': 'ประเภทการลา',
-    'kind.offsite': 'ปฏิบัติงานนอกสถานที่', 'sys.offsite': 'นอกสถานที่', 'leave.place': 'สถานที่ปฏิบัติงาน', 'leave.placeShort': 'สถานที่', 'leave.detail': 'รายละเอียดงาน', 'leave.submitOff': 'ส่งขออนุมัติ', 'leave.offsiteNote': 'ต้องให้ผู้บริหารอนุมัติก่อนจึงจะมีผล ไม่นับเป็นวันลา', 'leave.offsiteSent': 'ส่งคำขอปฏิบัติงานนอกสถานที่แล้ว รอผู้บริหารอนุมัติ', 'home.offsite': 'วันนี้ปฏิบัติงานนอกสถานที่: {0}',
+    'kind.offsite': 'ปฏิบัติงานนอกสถานที่', 'sys.offsite': 'นอกสถานที่', 'leave.place': 'สถานที่ปฏิบัติงาน', 'leave.placeShort': 'สถานที่', 'leave.detail': 'รายละเอียดงาน', 'leave.submitOff': 'ส่งขออนุมัติ', 'leave.offsiteNote': 'เลือกว่าคาบสอนช่วงนั้นจะให้ทำอย่างไร แล้วกดส่งได้เลย ระบบจัดการให้อัตโนมัติ · ต้องให้ผู้บริหารอนุมัติก่อนจึงจะมีผล ไม่นับเป็นวันลา', 'cover.q': 'คาบสอนช่วงที่ไปนอกสถานที่', 'cover.sub': 'มีคนสอนแทน (ระบบหาครูว่างให้)', 'cover.none': 'ไม่ต้องมีคนสอนแทน', 'cover.swap': 'แลกคาบ (ระบบหาครูแลกให้ แล้วคุณสอนคืนภายหลัง)', 'cover.need': 'กรุณาเลือกว่า มีคนสอนแทน / ไม่ต้องมีคนสอนแทน / แลกคาบ', 'leave.offsiteSent': 'ส่งคำขอปฏิบัติงานนอกสถานที่แล้ว รอผู้บริหารอนุมัติ', 'home.offsite': 'วันนี้ปฏิบัติงานนอกสถานที่: {0}',
     'kind.sick': 'ลาป่วย', 'kind.personal': 'ลากิจ', 'kind.maternity': 'ลาคลอด', 'kind.ordination': 'ลาบวช', 'kind.vacation': 'ลาพักร้อน', 'kind.other': 'ลาอื่นๆ',
     'leave.vacNote': 'ลาพักร้อนติดกันครั้งเดียวต่อปีปฏิทิน (ม.ค.–ธ.ค.) {3} วัน (3 สัปดาห์ จันทร์–ศุกร์) นับวันหยุดราชการที่อยู่ในช่วงลาด้วย ยกเว้นวันหยุดสงกรานต์ · ลาได้เฉพาะเดือน{0} · ควรยื่นล่วงหน้าอย่างน้อย {1} วัน (ภายใน {2}) ยื่นช้ากว่านี้หรือหมวดมีคนลาครบครึ่งหนึ่งแล้ว ต้องรอผู้บริหารอนุมัติ · เลือกแค่วันเริ่มลา ระบบคำนวณวันสิ้นสุดให้', 'leave.vacNoteFlex': 'ลาพักร้อนปีละ {0} วัน (ปีลา 1 พ.ค. – 30 เม.ย.) ลาเดือนไหนก็ได้ ครั้งละไม่เกิน {1} วัน · ยื่นล่วงหน้าน้อยกว่า {2} วัน ต้องรอผู้บริหารอนุมัติ', 'leave.vacCount': 'ครั้งนี้ {0} วัน (ไม่เกิน {1} วัน)', 'leave.vacLateWarn': 'ยื่นล่วงหน้าไม่ถึง {0} วัน ต้องรออนุมัติ', 'leave.vacWhyLate': 'ยื่นล่วงหน้าไม่ถึง {0} วัน', 'leave.vacWhyGroup': 'หมวด {0} มีผู้ลาพักร้อนครบ {1} คนแล้ว ในวันที่ {2}', 'leave.vacPending': 'ส่งใบลาพักร้อน {0} – {1} แล้ว แต่ต้องรอผู้บริหารอนุมัติ: {2}', 'bal.vacationY': 'ลาพักร้อน (ปี {0})', 'range.vacYtd': 'พักร้อน (สะสมตั้งแต่ ม.ค.)', 'vac.recent': 'ใบลาพักร้อนที่ยื่นล่าสุด (14 วัน)', 'vac.ok': 'มีผลแล้ว', 'vac.at': 'ยื่นเมื่อ {0}', 'leave.vacEnd': 'ลาพักร้อน {0} – {1} ({2} วัน)', 'leave.vacBadStart': 'วันเริ่มลาต้องเป็นวันจันทร์–ศุกร์ ที่ไม่ใช่วันหยุดสงกรานต์', 'leave.vacSent': 'ส่งใบลาพักร้อนแล้ว: {0} – {1}', 'bal.vacation': 'ลาพักร้อน', 'year.vac': 'ลาพักร้อน', 'year.vacLeft': 'พักร้อนคงเหลือ', 'range.vacation': 'ลาพักร้อน',
     'leave.from': 'ตั้งแต่วันที่', 'leave.to': 'ถึงวันที่', 'leave.allDay': 'ลาทั้งวัน', 'leave.ft': 'เวลาเริ่มลา', 'leave.tt': 'เวลาสิ้นสุดการลา',
@@ -536,7 +542,7 @@ const D = {
     'err.generic': 'Something went wrong', 'lang.btn': 'ไทย',
     'pay.btn': 'My payslips', 'pay.title': 'Payslips', 'pay.none': 'No payslips yet', 'pay.net': 'Net pay', 'pay.paid': 'Paid on {0}', 'pay.list': 'Choose a month to view', 'pay.back': 'Back to list', 'pay.print': 'Print / Save as PDF', 'pay.save': 'Save as image', 'pay.saving': 'Creating image…', 'pay.imgFail': 'Could not create the image. Please use Print / Save as PDF instead.', 'pay.imgHint': 'Press and hold the image, then choose "Save Image", or tap Download', 'pay.download': 'Download image', 'pay.downloadPdf': 'Open PDF file', 'pay.conf': 'This document is confidential',
     'home.leave': 'Request leave', 'leave.title': 'Request leave', 'leave.back': 'Back to home', 'leave.kind': 'Type of leave',
-    'kind.offsite': 'Off-site work', 'sys.offsite': 'Off-site', 'leave.place': 'Work location', 'leave.placeShort': 'Location', 'leave.detail': 'Work details', 'leave.submitOff': 'Request approval', 'leave.offsiteNote': 'Needs administrator approval before it applies. Not counted as leave.', 'leave.offsiteSent': 'Off-site work request sent. Waiting for administrator approval.', 'home.offsite': 'Working off-site today: {0}',
+    'kind.offsite': 'Off-site work', 'sys.offsite': 'Off-site', 'leave.place': 'Work location', 'leave.placeShort': 'Location', 'leave.detail': 'Work details', 'leave.submitOff': 'Request approval', 'leave.offsiteNote': 'Choose how your classes during that time are handled, then submit. The system arranges it automatically. Needs administrator approval before it applies. Not counted as leave.', 'cover.q': 'Your classes while off-site', 'cover.sub': 'Substitute teacher (the system finds a free teacher)', 'cover.none': 'No cover needed', 'cover.swap': 'Swap periods (the system finds a teacher; you teach a period back later)', 'cover.need': 'Please choose: substitute, no cover needed, or swap', 'leave.offsiteSent': 'Off-site work request sent. Waiting for administrator approval.', 'home.offsite': 'Working off-site today: {0}',
     'kind.sick': 'Sick Leave', 'kind.personal': 'Personal Leave', 'kind.maternity': 'Maternity Leave', 'kind.ordination': 'Ordination Leave', 'kind.vacation': 'Vacation Leave', 'kind.other': 'Other',
     'leave.vacNote': 'One continuous vacation per calendar year (Jan–Dec): {3} days (3 weeks, Mon–Fri). Public holidays inside the period count, except Songkran · Only in {0} · Request at least {1} days ahead (by {2}); later requests, or when half your group is already on vacation, need administrator approval · Pick the start date only; the end date is calculated for you', 'leave.vacNoteFlex': '{0} vacation days per leave year (1 May – 30 April), any month, up to {1} days per request · Requests less than {2} days ahead need administrator approval', 'leave.vacCount': 'This request: {0} day(s) (max {1})', 'leave.vacLateWarn': 'less than {0} days ahead, needs approval', 'leave.vacWhyLate': 'requested less than {0} days ahead', 'leave.vacWhyGroup': '{0} already has {1} on vacation on {2}', 'leave.vacPending': 'Vacation {0} – {1} submitted but needs administrator approval: {2}', 'bal.vacationY': 'Vacation leave ({0})', 'range.vacYtd': 'Vacation (since Jan)', 'vac.recent': 'Recent vacation requests (14 days)', 'vac.ok': 'In effect', 'vac.at': 'Submitted {0}', 'leave.vacEnd': 'Vacation {0} – {1} ({2} days)', 'leave.vacBadStart': 'The start date must be a weekday that is not a Songkran holiday', 'leave.vacSent': 'Vacation leave submitted: {0} – {1}', 'bal.vacation': 'Vacation leave', 'year.vac': 'Vacation', 'year.vacLeft': 'Vacation left', 'range.vacation': 'Vacation',
     'leave.from': 'From date', 'leave.to': 'To date', 'leave.allDay': 'Full day(s)', 'leave.ft': 'Start time', 'leave.tt': 'End time',
@@ -1270,7 +1276,7 @@ function renderSubMine() {
   box.innerHTML = `<h3 style="font-size:16px;margin-bottom:4px">${esc(t('sub.mine'))}</h3>` + list.map(x => `<div class="lv"><div><b>${esc(fmtDay(x.date))} ${esc(x.s)}–${esc(x.e)}</b> ${x.type === 'แลกคาบ' && x.role !== 'given' ? esc(tr(x.grade)) + ` <span class="muted small">${esc(t('sub.ownSubj'))}</span>` : esc(tr(x.label)) + (x.grade ? ` <span class="muted small">${esc(tr(x.grade))}</span>` : '')}<div class="small">${esc(subRole(x))}</div></div>${String(x.at || '').slice(0, 10) >= since ? `<span class="pill p-late">${esc(t('sub.new'))}</span>` : ''}</div>`).join('');
 }
 let subPlanData = null;
-const needsPlan = () => true;
+const needsPlan = () => $('#lvKind').value !== 'offsite';  // นอกสถานที่: ส่งได้เลย ระบบจัดครูสอนแทนให้
 const lvToVal = () => $('#lvKind').value === 'vacation' && !vacInfo().flex ? (vacEnd($('#lvFrom').value) || $('#lvFrom').value) : $('#lvTo').value;
 const formSig = () => [$('#lvKind').value, $('#lvFrom').value, lvToVal(), $('#lvAll').checked, $('#lvFt').value, $('#lvTt').value].join('|');
 const planReady = () => !!(subPlanData && subPlanData.sig === formSig());
@@ -1397,7 +1403,7 @@ function showVacEnd() {
 }
 function syncKind() {
   const off = $('#lvKind').value === 'offsite', vac = $('#lvKind').value === 'vacation';
-  $('#lvOffNote').hidden = !off; $('#lvPlaceWrap').hidden = !off;
+  $('#lvOffNote').hidden = !off; $('#lvPlaceWrap').hidden = !off; $('#lvCoverWrap').hidden = !off;
   const vn = $('#lvVacNote'); vn.hidden = !vac; $('#lvAllWrap').hidden = vac;
   if (vac) {
     const v = vacInfo();
@@ -1419,6 +1425,7 @@ $('#leaveForm').addEventListener('submit', async e => {
   $('#lvBtn').disabled = true; $('#lvBtn').textContent = t('leave.busy');
   try {
     const all = $('#lvAll').checked;
+    if ($('#lvKind').value === 'offsite' && !$('input[name=lvCover]:checked')) throw new Error(t('cover.need'));
     if (needsPlan() && !planReady()) {
       const sig = formSig();
       const pj = await api('subPlan', { code: S.creds.code, pin: S.creds.pin, kind: $('#lvKind').value, from: $('#lvFrom').value, to: lvToVal(),
@@ -1431,7 +1438,7 @@ $('#leaveForm').addEventListener('submit', async e => {
     const j = await api('leaveSubmit', { plan,
       code: S.creds.code, pin: S.creds.pin, kind: $('#lvKind').value,
       from: $('#lvFrom').value, to: lvToVal(), allDay: all,
-      ft: all ? '' : $('#lvFt').value, tt: all ? '' : $('#lvTt').value, reason: $('#lvReason').value, place: $('#lvPlace').value
+      ft: all ? '' : $('#lvFt').value, tt: all ? '' : $('#lvTt').value, reason: $('#lvReason').value, place: $('#lvPlace').value, cover: ($('input[name=lvCover]:checked') || {}).value || ''
     }, 180000);
     leaves = j.leaves || leaves; renderLeaves();
     if (j.balance) { S.balance = j.balance; renderBal(); }
