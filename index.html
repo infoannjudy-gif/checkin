@@ -1292,9 +1292,9 @@ function renderSubBox() {
       if (p.auto) h += o('auto', t('sub.auto', subDesc(p.auto)));
       else h += o('admin', t('sub.admin'));
       if (p.pair) h += o('pair|' + p.pair.code, t('sub.pair', nm(p.pair.name)));
-      const sw = []; p.swaps.forEach(w => w.options.forEach(x => sw.push(o('swap|' + w.code + '|' + x.key, t('sub.swap', nm(w.name), fmtDay(x.date), x.s, (x.grades || []).map(tr).join(', ')) + (w.same ? '' : ' ' + t('sub.other'))))));
+      const sw = []; p.swaps.forEach(w => w.options.forEach(x => sw.push(o('swap|' + w.code + '|' + x.key, t('sub.swap', nm(w.name), fmtDay(x.date), x.s, (x.grades || []).map(tr).join(', '))))));
       if (sw.length) h += `<optgroup label="${esc(t('sub.gSwap'))}">${sw.join('')}</optgroup>`;
-      if (p.subs.length) h += `<optgroup label="${esc(t('sub.gSub'))}">${p.subs.map(x => o('sub|' + x.code, t('sub.sub', nm(x.name)) + (x.same ? '' : ' ' + t('sub.other')))).join('')}</optgroup>`;
+      if (p.subs.length) h += `<optgroup label="${esc(t('sub.gSub'))}">${p.subs.map(x => o('sub|' + x.code, t('sub.sub', nm(x.name)))).join('')}</optgroup>`;
       return `<label class="small" style="color:var(--ink)"><span><b>${esc(fmtDay(p.date))} ${esc(p.s)}–${esc(p.e)}</b> ${esc(tr(p.label))}${p.grades && p.grades.length ? ' · ' + esc(p.grades.map(tr).join(', ')) : ''}</span><select data-subkey="${esc(p.key)}" style="font-size:15px">${h}</select><span class="muted small" data-subdesc></span></label>`;
     }).join('');
   const upd = sel => { sel.nextElementSibling.textContent = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : ''; };
