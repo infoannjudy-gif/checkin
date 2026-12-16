@@ -151,6 +151,7 @@ body.print-slip .slip{position:absolute;left:0;top:0;width:100%;border:0!importa
   <button class="btn primary big" id="punchBtn"></button>
   <button class="btn" id="leaveBtn" data-i="home.leave"></button>
   <button class="btn" id="dutyBtn" data-i="duty.btn"></button>
+  <button class="btn" id="ttBtn" data-i="tt.btn"></button>
   <button class="btn" id="histBtn" data-i="hist.btn"></button>
   <button class="btn" id="payBtn" data-i="pay.btn" hidden></button>
   <button class="link" id="pinBtn" data-i="home.pin"></button>
@@ -266,6 +267,19 @@ body.print-slip .slip{position:absolute;left:0;top:0;width:100%;border:0!importa
 </main>
 
 <!-- ===== ประวัติของฉัน / My history ===== -->
+<main class="app" id="vTT" hidden>
+  <div class="top"><h2 style="font-size:20px" data-i="tt.title"></h2><div class="acts"><button class="link lang" data-lang type="button"></button><button class="link" id="ttBack" data-i="leave.back"></button></div></div>
+  <div class="card" style="padding:10px">
+    <div style="display:flex;flex-wrap:nowrap;align-items:stretch;gap:4px">
+      <button class="btn" id="ttPrev" type="button" style="flex:0 0 34px;width:34px;min-width:0;padding:0">◀</button>
+      <div id="ttDays" style="flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px"></div>
+      <button class="btn" id="ttNext" type="button" style="flex:0 0 34px;width:34px;min-width:0;padding:0">▶</button>
+    </div>
+    <div class="row" style="margin-top:8px;align-items:center;gap:8px"><button class="link" id="ttToday" type="button" data-i="tt.today"></button><input type="date" id="ttPick" style="flex:1"></div>
+  </div>
+  <div class="err" id="ttErr" hidden></div>
+  <div id="ttOut"></div>
+</main>
 <main class="app" id="vHist" hidden>
   <div class="top"><h2 style="font-size:20px" data-i="hist.title"></h2><div class="acts"><button class="link lang" data-lang type="button"></button><button class="link" id="histBack" data-i="leave.back"></button></div></div>
   <div class="err" id="hiErr" hidden></div>
@@ -404,7 +418,7 @@ const D = {
     'subrep.btn': 'รายงานค่าสอนแทน', 'subrep.title': 'รายงานค่าสอนแทน {0} – {1}', 'subrep.sub': 'ค่าสอนแทนคาบละ {0} บาท · เพดาน {1} คาบ/สัปดาห์ · จ่ายเฉพาะการสอนแทนของลากิจที่ทำให้เกินเพดาน (ไม่รวมแลกคาบและลาประเภทอื่น) · ยอดหักคิดเฉพาะลากิจ',
     'subrep.base': 'คาบในตาราง/สัปดาห์', 'subrep.subs': 'สอนแทนทั้งหมด (คาบ)', 'subrep.subsP': 'สอนแทนลากิจ (คาบ)', 'subrep.paid': 'ได้ค่าสอน (คาบ)', 'subrep.pay': 'ค่าสอนแทน (บาท)', 'subrep.covered': 'ลากิจแล้วมีคนสอนแทน (คาบ)', 'subrep.deduct': 'ยอดหัก (บาท)',
     'subrep.none': 'ไม่มีการสอนแทนในช่วงนี้', 'subrep.noRate': 'ยังไม่ได้ใส่ "ค่าสอนแทนต่อคาบ" ในชีตตั้งค่า ยอดเงินจึงเป็น 0',
-    'hist.btn': 'ประวัติเวลาเข้า–ออก และวันลาของฉัน', 'hist.title': 'ประวัติของฉัน', 'hist.year': 'ปีทำงาน {0} – {1}', 'hist.since': 'ข้อมูลตั้งแต่ {0}',
+    'hist.btn': 'ประวัติเวลาเข้า–ออก และวันลาของฉัน', 'tt.btn': 'ตารางสอนของฉัน', 'tt.title': 'ตารางสอนของฉัน', 'tt.today': 'วันนี้', 'tt.leave': 'ลา: {0}', 'tt.brk': 'ใช้ตารางสอนปิดเทอม', 'tt.dIn': 'เข้าไม่เกิน {0}', 'tt.dOut': 'ออกไม่ก่อน {0}', 'tt.act': 'งดการสอน', 'tt.noclass': 'งดการสอน', 'tt.given': '{0} สอนแทน', 'tt.givenBack': '{0} สอนคืนในคาบนี้', 'tt.cover': 'สอนแทน {0}', 'tt.swap': 'แลกคาบกับ {0}', 'tt.back': 'สอนคืนให้ {0}', 'tt.count': 'สอน {0} คาบ', 'tt.none': 'ไม่มีคาบสอนวันนี้', 'hist.title': 'ประวัติของฉัน', 'hist.year': 'ปีทำงาน {0} – {1}', 'hist.since': 'ข้อมูลตั้งแต่ {0}',
     'hist.prev': 'ดูปีทำงานก่อนหน้า', 'hist.cur': 'กลับไปปีปัจจุบัน', 'hist.att': 'เวลาเข้า–ออก', 'hist.leaves': 'ใบลาทั้งปีทำงาน', 'hist.noLeave': 'ไม่มีใบลาในปีนี้', 'hist.noDays': 'ยังไม่มีข้อมูล',
     'hist.present': 'มาทำงาน', 'hist.late': 'มาสาย', 'hist.early': 'ออกก่อนเวลา', 'hist.noOut': 'ไม่ลงเวลาออก', 'hist.absent': 'ขาดงาน', 'hist.leave': 'ลา (วัน)', 'hist.offsite': 'นอกสถานที่',
     'hist.month': 'เดือน', 'hist.all': 'ทั้งปี', 'hist.only': 'แสดงเฉพาะ', 'hist.onlyAll': 'ทุกวัน', 'hist.onlyIssue': 'เฉพาะวันที่สาย/ออกก่อน/ขาด/ลา',
@@ -513,7 +527,7 @@ const D = {
     'subrep.btn': 'Cover pay report', 'subrep.title': 'Cover pay report {0} – {1}', 'subrep.sub': '{0} baht per class · cap {1} classes/week · paid only for cover of personal leave above the cap (swaps and other leave types excluded) · deductions apply to personal leave only',
     'subrep.base': 'Timetable/week', 'subrep.subs': 'All cover (classes)', 'subrep.subsP': 'Cover for personal leave', 'subrep.paid': 'Paid (classes)', 'subrep.pay': 'Cover pay (baht)', 'subrep.covered': 'Own classes covered (personal leave)', 'subrep.deduct': 'Deduction (baht)',
     'subrep.none': 'No cover in this period', 'subrep.noRate': 'The cover rate per class is not set in the settings sheet, so amounts are 0',
-    'hist.btn': 'My check-in history and leave', 'hist.title': 'My history', 'hist.year': 'Work year {0} – {1}', 'hist.since': 'Records from {0}',
+    'hist.btn': 'My check-in history and leave', 'tt.btn': 'My timetable', 'tt.title': 'My timetable', 'tt.today': 'Today', 'tt.leave': 'Leave: {0}', 'tt.brk': 'School-break timetable', 'tt.dIn': 'in by {0}', 'tt.dOut': 'out after {0}', 'tt.act': 'No classes', 'tt.noclass': 'No class', 'tt.given': '{0} covers', 'tt.givenBack': '{0} teaches back here', 'tt.cover': 'Covering for {0}', 'tt.swap': 'Swap with {0}', 'tt.back': 'Teaching back for {0}', 'tt.count': '{0} periods', 'tt.none': 'No classes this day', 'hist.title': 'My history', 'hist.year': 'Work year {0} – {1}', 'hist.since': 'Records from {0}',
     'hist.prev': 'Previous work year', 'hist.cur': 'Back to this year', 'hist.att': 'Check-in / check-out', 'hist.leaves': 'Leave this work year', 'hist.noLeave': 'No leave this year', 'hist.noDays': 'No records yet',
     'hist.present': 'Present', 'hist.late': 'Late', 'hist.early': 'Left early', 'hist.noOut': 'No check-out', 'hist.absent': 'Absent', 'hist.leave': 'Leave (days)', 'hist.offsite': 'Off-site',
     'hist.month': 'Month', 'hist.all': 'Whole year', 'hist.only': 'Show', 'hist.onlyAll': 'Every day', 'hist.onlyIssue': 'Only late / early / absent / leave',
@@ -585,7 +599,7 @@ let adminData = null;
 let leaves = [], sysData = null, sysMode = '', sysPin = '';
 
 function show(id) {
-  ['vLogin', 'vHome', 'vCam', 'vDone', 'vLeave', 'vDuty', 'vHist', 'vPay', 'vPin', 'vSys', 'vAdmin'].forEach(v => { $('#' + v).hidden = v !== id; });
+  ['vLogin', 'vHome', 'vCam', 'vDone', 'vLeave', 'vDuty', 'vTT', 'vHist', 'vPay', 'vPin', 'vSys', 'vAdmin'].forEach(v => { $('#' + v).hidden = v !== id; });
   window.scrollTo(0, 0);
 }
 function err(el, msg) { el.textContent = msg || ''; el.hidden = !msg; }
@@ -612,6 +626,7 @@ function applyLang() {
   if (!$('#vLeave').hidden) { renderLeaves(); if (planReady()) { const keep = subChoicesRaw(); renderSubBox(); restoreChoices(keep); } }
   if (!$('#vDuty').hidden && dutyData) renderDuty();
   if (!$('#vHist').hidden && histData) renderHist();
+  if (!$('#vTT').hidden) renderTT();
   if (!$('#vSys').hidden && sysData) { if (sysMode === 'week') renderSys(sysData); else renderLocked(sysData); }
 }
 document.addEventListener('click', e => {
@@ -1058,6 +1073,59 @@ function renderVacNote() {
   box.textContent = n.type === 'remind' ? t('vac.remind', fmtYear(n.year), fmtDay(n.by)) : t('vac.auto', fmtDay(n.from), fmtDay(n.to));
 }
 const fmtYear = y => L === 'th' ? String(Number(y) + 543) : String(y);
+
+/* ---------- ตารางสอนของฉัน (รายวัน) ---------- */
+let ttDate = '', ttCache = {};
+const ttMon = d => { const x = new Date(d + 'T12:00:00'); const k = (x.getDay() + 6) % 7; x.setDate(x.getDate() - k); return ymdOf(x); };
+const ymdOf = x => x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate());
+const ttAdd = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return ymdOf(x); };
+function openTT() { ttCache = {}; const d = new Date(); const w = d.getDay(); ttGo(w === 6 ? plusDays(2) : w === 0 ? plusDays(1) : plusDays(0)); show('vTT'); }
+async function ttGo(d) {
+  ttDate = d; $('#ttPick').value = d; renderTT();
+  if (ttCache[d]) return;
+  err($('#ttErr'));
+  try { ttCache[d] = await api('mySchedule', Object.assign({ date: d }, S.creds), 60000); if (ttDate === d) renderTT(); }
+  catch (x) { if (ttDate === d) { $('#ttOut').innerHTML = ''; err($('#ttErr'), x.message); } }
+}
+function renderTT() {
+  const mon = ttMon(ttDate || plusDays(0)), today = plusDays(0);
+  $('#ttDays').innerHTML = [0, 1, 2, 3, 4].map(i => {
+    const d = ttAdd(mon, i), x = new Date(d + 'T12:00:00');
+    const wd = (L === 'en' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] : ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.'])[i], dn = x.getDate();
+    const on = d === ttDate, isT = d === today;
+    return `<button type="button" class="btn${on ? ' primary' : ''}" data-ttd="${d}" style="padding:6px 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.25;${isT && !on ? 'border-color:var(--ok)' : ''}"><span class="small">${esc(wd)}</span><b>${dn}</b></button>`;
+  }).join('');
+  const j = ttCache[ttDate];
+  if (!j) { $('#ttOut').innerHTML = '<div class="done"><div class="spin"></div></div>'; return; }
+  const full = new Date(j.date + 'T12:00:00').toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const notes = [];
+  if (j.off) notes.push(`<div class="pill p-none">${esc(L === 'en' ? j.off.en || j.off.th : j.off.th)}</div>`);
+  if (j.leave) notes.push(`<div class="pill p-leave">${esc(t('tt.leave', L === 'en' ? j.leave.en : j.leave.th))}${j.leave.time ? ' ' + esc(j.leave.time) : ''}</div>`);
+  if (j.brk) notes.push(`<div class="pill p-late">${esc(t('tt.brk'))}</div>`);
+  if (j.duty) notes.push(`<div class="pill p-ok">${esc(tr(j.duty.name))}${j.duty.late ? ' · ' + esc(t('tt.dIn', j.duty.late)) : ''}${j.duty.end ? ' · ' + esc(t('tt.dOut', j.duty.end)) : ''}</div>`);
+  (j.acts || []).forEach(a => notes.push(`<div class="pill p-late">${esc(tr(a.note) || t('tt.act'))}${a.s ? ' ' + esc(a.s) + '–' + esc(a.e) : ''}${a.grades ? ' · ' + esc(tr(a.grades)) : ''}</div>`));
+  const badge = x => {
+    if (x.kind === 'noclass') return ['p-none', t('tt.noclass')];
+    if (x.kind === 'given') return ['p-none', t('tt.given', nm(x.who))];
+    if (x.kind === 'givenBack') return ['p-none', t('tt.givenBack', nm(x.who))];
+    if (x.kind === 'cover') return ['p-late', x.type === 'แลกคาบ' ? t('tt.swap', nm(x.who)) : x.type === 'ครูคู่ชั้น' ? t('sub.rPair', nm(x.who)) : t('tt.cover', nm(x.who))];
+    if (x.kind === 'back') return ['p-late', t('tt.back', nm(x.who))];
+    return null;
+  };
+  const off = x => x.kind === 'noclass' || x.kind === 'given' || x.kind === 'givenBack';
+  const n = (j.items || []).filter(x => !off(x) && (x.counted !== false || x.kind !== 'own')).length;
+  const rows = (j.items || []).map(x => { const b = badge(x);
+    return `<div class="lv"><div style="${off(x) ? 'opacity:.55;text-decoration:line-through' : ''}"><b>${esc(x.s)}–${esc(x.e)}</b> ${esc(tr(x.label))}${x.grade ? ` <span class="muted small">${esc(tr(x.grade))}</span>` : ''}</div>${b ? `<span class="pill ${b[0]}" style="white-space:normal;text-align:right">${esc(b[1])}</span>` : ''}</div>`; }).join('');
+  $('#ttOut').innerHTML = `<div class="card"><h3 style="font-size:16px;margin:0 0 6px">${esc(full)}</h3>${notes.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${notes.join('')}</div>` : ''}`
+    + (rows ? `<div class="muted small">${esc(t('tt.count', n))}</div>${rows}` : `<p class="muted">${esc(t('tt.none'))}</p>`) + `</div>`;
+}
+$('#ttBtn').addEventListener('click', openTT);
+$('#ttBack').addEventListener('click', () => show('vHome'));
+$('#ttDays').addEventListener('click', e => { const b = e.target.closest('[data-ttd]'); if (b) ttGo(b.dataset.ttd); });
+$('#ttPrev').addEventListener('click', () => ttGo(ttAdd(ttMon(ttDate), -7)));
+$('#ttNext').addEventListener('click', () => ttGo(ttAdd(ttMon(ttDate), 7)));
+$('#ttToday').addEventListener('click', () => openTT());
+$('#ttPick').addEventListener('change', e => { if (e.target.value) ttGo(e.target.value); });
 
 /* ---------- ประวัติของฉัน ---------- */
 let histData = null, histPrev = false, histMonth = '', histOnly = 'all';
