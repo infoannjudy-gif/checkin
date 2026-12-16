@@ -191,6 +191,7 @@ body.print-slip .slip{position:absolute;left:0;top:0;width:100%;border:0!importa
       <div id="dLeaveTxt"></div>
       <div class="row" id="dLeaveBtns"><button class="btn primary" id="dLeaveCancel" type="button" data-i="lvq.cancel"></button><button class="btn" id="dLeaveKeep" type="button" data-i="lvq.keep"></button></div>
     </div>
+    <div class="note" id="dSubs" hidden style="width:100%;text-align:left;display:flex;flex-direction:column;gap:6px"></div>
     <button class="btn primary" id="doneBtn" style="margin-top:8px;width:100%" data-i="save.ok"></button>
   </div>
   <div id="saveFail" hidden style="display:flex;flex-direction:column;gap:12px">
@@ -397,7 +398,7 @@ const D = {
     'sub.title': 'จัดคาบสอนในวันที่ลา ({0} คาบ)', 'sub.help': 'ทุกประเภทการลา ครูผู้ลาเลือกจัดคาบเองก่อน · แลกคาบ (ไม่มีค่าสอน): แลกกับครูที่สอนห้องเดียวกัน ต่างคนสอนวิชาของตัวเองในคาบของอีกคน · สอนแทน: ครูที่สอนระดับชั้นนั้นเข้าสอนวิชาของตัวเอง · หมวดเดียวกันก่อน ถ้าจัดเองไม่ได้ กด "ให้ระบบจัดให้ทั้งหมด" ได้เลย · มีผลทันทีและแจ้งเตือนครูที่ถูกขอ', 'sub.autoAll': 'ให้ระบบจัดให้ทั้งหมด แล้วส่งใบลา',
     'sub.auto': 'ให้ระบบจัดให้ → {0}', 'sub.pair': 'ครูคู่ชั้น {0} ดูแลห้องแทน', 'sub.sub': '{0} สอนแทน', 'sub.swap': 'แลกกับ {0} · คุณสอนคืน {1} {2} ชั้น {3} (วิชาของคุณ)', 'sub.ownSubj': '(สอนวิชาของคุณ)', 'sub.other': '(หมวดอื่น)',
     'sub.admin': 'ไม่มีครูว่าง · ให้ผู้บริหารจัดให้', 'sub.gSwap': 'แลกคาบ (ไม่มีค่าสอน)', 'sub.gSub': 'ให้สอนแทน', 'sub.done': ' · จัดคาบแทนแล้ว {0} คาบ แจ้งครูที่เกี่ยวข้องแล้ว',
-    'sub.mine': 'คาบสอนแทน / แลกคาบของฉัน', 'sub.rCover': 'สอนแทน {0}', 'sub.rSwapCover': 'แลกคาบกับ {0}: คุณสอนคาบนี้', 'sub.rPair': 'ดูแลห้องแทน {0} (ครูคู่ชั้น)', 'sub.rBack': 'สอนคืนให้ {0} (แลกคาบ)', 'sub.rGiven': '{0} สอนคาบนี้แทนคุณ (แลกคาบ)', 'sub.new': 'ใหม่',
+    'sub.mine': 'คาบสอนแทน / แลกคาบของฉัน', 'sub.rCover': 'สอนแทน {0}', 'sub.rSwapCover': 'แลกคาบกับ {0}: คุณสอนคาบนี้', 'sub.rPair': 'ดูแลห้องแทน {0} (ครูคู่ชั้น)', 'sub.rBack': 'สอนคืนให้ {0} (แลกคาบ)', 'sub.rGiven': '{0} สอนคาบนี้แทนคุณ (แลกคาบ)', 'sub.new': 'ใหม่', 'subc.title': 'คาบสอนของคุณมีการเปลี่ยนแปลง', 'subc.first': 'คาบสอนแทน / แลกคาบของคุณที่จะถึง', 'subc.gone': 'ยกเลิก', 'subc.more': 'และอีก {0} รายการ', 'subc.hint': 'ดูทั้งหมดได้ที่การ์ด "คาบสอนแทน / แลกคาบของฉัน" หน้าแรก',
     'sub.uncov': 'คาบที่ยังไม่มีคนสอน (21 วันข้างหน้า)', 'sub.uncovRow': '{0} คาบ', 'sub.autoBtn': 'ให้ระบบจัดให้', 'sub.autoDone': 'จัดแล้ว {0} คาบ · เหลือ {1} คาบที่ไม่มีครูว่าง',
     'sub.upcoming': 'แลกคาบ / สอนแทนที่จะถึง (14 วัน)', 'sub.back': 'สอนคืน {0} {1}',
     'subrep.btn': 'รายงานค่าสอนแทน', 'subrep.title': 'รายงานค่าสอนแทน {0} – {1}', 'subrep.sub': 'ค่าสอนแทนคาบละ {0} บาท · เพดาน {1} คาบ/สัปดาห์ · จ่ายเฉพาะการสอนแทนของลากิจที่ทำให้เกินเพดาน (ไม่รวมแลกคาบและลาประเภทอื่น) · ยอดหักคิดเฉพาะลากิจ',
@@ -506,7 +507,7 @@ const D = {
     'sub.title': 'Arrange your classes ({0})', 'sub.help': 'For every type of leave, arrange your classes yourself first. Swap (no extra pay): exchange with a teacher of the same class; each of you teaches your own subject in the other one’s period. Cover: a teacher of that level teaches their own subject. Your own group comes first. If you cannot, tap "Let the system arrange all". Takes effect immediately and colleagues are notified.', 'sub.autoAll': 'Let the system arrange all and submit',
     'sub.auto': 'Let the system arrange → {0}', 'sub.pair': 'Class partner {0} looks after the class', 'sub.sub': '{0} covers', 'sub.swap': 'Swap with {0} · you teach back {1} {2} {3} (your subject)', 'sub.ownSubj': '(teach your own subject)', 'sub.other': '(other group)',
     'sub.admin': 'No one is free · ask the administrator', 'sub.gSwap': 'Swap (no extra pay)', 'sub.gSub': 'Cover', 'sub.done': ' · {0} class(es) arranged and colleagues notified',
-    'sub.mine': 'My cover / swapped classes', 'sub.rCover': 'Covering for {0}', 'sub.rSwapCover': 'Swap with {0}: you teach this class', 'sub.rPair': 'Looking after the class for {0} (class partner)', 'sub.rBack': 'Teaching back for {0} (swap)', 'sub.rGiven': '{0} teaches this class for you (swap)', 'sub.new': 'New',
+    'sub.mine': 'My cover / swapped classes', 'sub.rCover': 'Covering for {0}', 'sub.rSwapCover': 'Swap with {0}: you teach this class', 'sub.rPair': 'Looking after the class for {0} (class partner)', 'sub.rBack': 'Teaching back for {0} (swap)', 'sub.rGiven': '{0} teaches this class for you (swap)', 'sub.new': 'New', 'subc.title': 'Your classes have changed', 'subc.first': 'Your upcoming cover / swapped classes', 'subc.gone': 'Cancelled', 'subc.more': 'and {0} more', 'subc.hint': 'See all in the "My cover / swapped classes" card on the home screen',
     'sub.uncov': 'Classes without a teacher (next 21 days)', 'sub.uncovRow': '{0} class(es)', 'sub.autoBtn': 'Arrange automatically', 'sub.autoDone': '{0} arranged · {1} left with no free teacher',
     'sub.upcoming': 'Upcoming swaps / cover (14 days)', 'sub.back': 'teaches back {0} {1}',
     'subrep.btn': 'Cover pay report', 'subrep.title': 'Cover pay report {0} – {1}', 'subrep.sub': '{0} baht per class · cap {1} classes/week · paid only for cover of personal leave above the cap (swaps and other leave types excluded) · deductions apply to personal leave only',
@@ -884,6 +885,7 @@ async function send() {
     $('#dDist').textContent = r.dist != null ? t('save.dist', dText(r.dist)) : '';
     $('#dImg').src = S.photo; $('#dImg').alt = t('save.imgAlt');
     showLeaveQ(j.fullLeave || null);
+    showSubChanges(j.subChanges || null);
     $('#saving').hidden = true; $('#saved').hidden = false;
   } catch (x) {
     $('#saving').hidden = true; $('#saveFail').hidden = false; err($('#saveErr'), x.message);
@@ -892,6 +894,18 @@ async function send() {
 $('#doneBtn').addEventListener('click', () => show('vHome'));
 /* มาทำงานในวันที่มีใบลาทั้งวัน: ถามว่าจะยกเลิกใบลาหรือไม่ */
 let leaveQ = null;
+// แจ้งเตือนคาบสอนแทน/แลกคาบที่เปลี่ยนแปลง (ตอนลงเวลาเข้า)
+function showSubChanges(c) {
+  const box = $('#dSubs');
+  if (!c || (!c.added.length && !c.removed.length)) { box.hidden = true; box.innerHTML = ''; return; }
+  const line = (x, gone) => `<div class="lv"><div${gone ? ' style="text-decoration:line-through;opacity:.7"' : ''}><b>${esc(fmtDay(x.date))} ${esc(x.s)}–${esc(x.e)}</b> ${esc(tr(x.label))}${x.grade ? ` <span class="muted small">${esc(tr(x.grade))}</span>` : ''}<div class="small">${esc(subRole(x))}</div></div><span class="pill ${gone ? 'p-bad' : 'p-late'}">${esc(t(gone ? 'subc.gone' : 'sub.new'))}</span></div>`;
+  box.innerHTML = `<b>🔔 ${esc(t(c.first ? 'subc.first' : 'subc.title'))}</b>`
+    + c.added.map(x => line(x, false)).join('') + c.removed.map(x => line(x, true)).join('')
+    + (c.more ? `<div class="muted small">${esc(t('subc.more', c.more))}</div>` : '')
+    + `<div class="muted small">${esc(t('subc.hint'))}</div>`;
+  box.hidden = false;
+  try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch (e) {}
+}
 function showLeaveQ(fl) {
   leaveQ = fl; const box = $('#dLeave'); box.hidden = !fl; if (!fl) return;
   const k = L === 'en' ? fl.en : fl.th;
